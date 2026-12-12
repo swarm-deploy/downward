@@ -59,6 +59,35 @@ func main() {
 }
 ```
 
+## Node.js
+
+```bash
+npm install @swarm-deploy/downward
+```
+
+```js
+const { load, shortServiceName, toMap } = require('@swarm-deploy/downward');
+
+try {
+  const info = load();
+  console.log(shortServiceName(info.stack.name, info.service.name));
+  console.log(toMap(info));
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}
+```
+
+`load()` reads the current environment on each call. Outside Swarm, if the
+variables are unset, it returns empty strings and a `null` task slot.
+`load(env)` accepts a caller-provided environment. A present task slot must be
+a decimal integer from `-9007199254740991` through `9007199254740991`, the
+JavaScript safe integer range. Invalid slots throw a `RangeError` that names
+the variable without including its value.
+
+The package ships CommonJS and TypeScript declarations. See
+[the npm package README](node/README.md) for the API and local checks.
+
 ## OpenTelemetry
 
 Use [downward-otel](https://github.com/swarm-deploy/downward-otel) to expose downward metadata as OpenTelemetry resource attributes.
