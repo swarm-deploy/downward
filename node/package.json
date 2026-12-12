@@ -1,0 +1,24 @@
+{
+  "name": "@swarm-deploy/downward",
+  "version": "0.1.0",
+  "description": "Read Docker Swarm metadata from the Downward environment variables",
+  "type": "commonjs",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": ["index.js", "index.d.ts"],
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "test:package": "sh test/package.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swarm-deploy/downward.git",
+    "directory": "node"
+  }
+}
